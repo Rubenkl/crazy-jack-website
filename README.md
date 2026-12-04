@@ -60,9 +60,9 @@ This project is built with:
 Every push to `main` runs the **Deploy static site** workflow located in `.github/workflows/deploy.yml`. The workflow:
 
 1. Installs dependencies with `npm ci` and runs `npm run build`.
-2. Executes the `postbuild` script (`scripts/generate-language-pages.mjs`) to duplicate `dist/index.html` into
-   language-specific folders (`dist/en/index.html`, `dist/nl/index.html`) and create a `dist/404.html` fallback for
-   client-side routing.
+2. Runs the `postbuild` script (`scripts/generate-language-pages.mjs`) to write the English and Dutch pages with
+   language-specific metadata, the sitemap, and a `dist/404.html` fallback for client-side routing. The root URL
+   stays available as the language fallback.
 3. Uploads the entire `dist/` directory as the GitHub Pages artifact and publishes it via `actions/deploy-pages`.
 
 #### One-time GitHub Pages setup
